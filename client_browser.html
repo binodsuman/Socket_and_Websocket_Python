@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple WebSocket Client</title>
+</head>
+<body>
+
+<h2>WebSocket Client (Port 8080)</h2>
+
+<div>
+    <input id="msgBox" type="text" placeholder="Enter message" />
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<h3>Messages:</h3>
+<pre id="log"></pre>
+
+<script>
+    let logArea = document.getElementById("log");
+
+    function log(msg) {
+        logArea.textContent += msg + "\n";
+    }
+
+    // 1. CONNECT
+    const socket = new WebSocket("ws://localhost:8080");
+
+    socket.onopen = () => {
+        log("Connected to WebSocket server!");
+    };
+
+    socket.onmessage = (event) => {
+        log("Server: " + event.data);
+    };
+
+    socket.onclose = () => {
+        log("Connection closed.");
+    };
+
+    socket.onerror = (err) => {
+        log("Error: " + err);
+    };
+
+    // 2. SEND ON BUTTON CLICK
+    function sendMessage() {
+        const text = document.getElementById("msgBox").value;
+        socket.send(text);
+        log("You: " + text);
+        document.getElementById("msgBox").value = "";
+    }
+</script>
+
+</body>
+</html>
